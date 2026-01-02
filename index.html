@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liver Disease Prediction Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background-color: #f4f7fb;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background-color: #0a58ca;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-top: 20px;
+    }
+
+    /* MAIN AREA */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .header {
+      height: 60px;
+      background-color: white;
+      padding: 15px 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* DASHBOARD LAYOUT */
+    .dashboard-area {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    /* CARDS */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      width: 200px;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .card p {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    /* FORM */
+    .form-box {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1;
+      max-width: 700px;
+    }
+
+    .form-box h3 {
+      margin-top: 0;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-row input,
+    .form-row select {
+      flex: 1;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .predict-btn {
+      padding: 10px 20px;
+      background-color: #0a58ca;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* RESULT */
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f4f7fb;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>Liver Predictor</h2>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      Liver Disease Prediction Dashboard
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <div class="dashboard-area">
+
+        <!-- CARDS -->
+        <div class="cards">
+          <div class="card">
+            <h3>Total Patients</h3>
+            <p>120</p>
+          </div>
+
+          <div class="card">
+            <h3>High Risk</h3>
+            <p>35</p>
+          </div>
+
+          <div class="card">
+            <h3>Low Risk</h3>
+            <p>85</p>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-box">
+          <h3>Patient Details</h3>
+
+          <div class="form-row">
+            <input type="number" placeholder="Age">
+            <select>
+              <option>Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <input type="number" placeholder="Total Bilirubin">
+            <input type="number" placeholder="SGPT">
+          </div>
+
+          <div class="form-row">
+            <input type="number" placeholder="SGOT">
+            <input type="number" placeholder="Total Proteins">
+          </div>
+
+          <button class="predict-btn">Predict</button>
+
+          <div class="result-box">
+            <h3>Prediction Result</h3>
+            <p>Liver Disease: —</p>
+            <p>Risk Level: —</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+<script>
+  const button = document.querySelector(".predict-btn");
+
+  button.addEventListener("click", function () {
+    const age = document.querySelector('input[placeholder="Age"]').value;
+    const bilirubin = document.querySelector('input[placeholder="Total Bilirubin"]').value;
+    const sgpt = document.querySelector('input[placeholder="SGPT"]').value;
+    const sgot = document.querySelector('input[placeholder="SGOT"]').value;
+
+    const diseaseSpan = document.querySelector(".result-box p:nth-child(2)");
+    const riskSpan = document.querySelector(".result-box p:nth-child(3)");
+
+    // Simple dummy logic
+    if (bilirubin > 1.2 || sgpt > 50 || sgot > 50) {
+      diseaseSpan.innerHTML = "<strong>Liver Disease:</strong> YES";
+      riskSpan.innerHTML = "<strong>Risk Level:</strong> High";
+    } else {
+      diseaseSpan.innerHTML = "<strong>Liver Disease:</strong> NO";
+      riskSpan.innerHTML = "<strong>Risk Level:</strong> Low";
+    }
+  });
+</script>
+
+</body>
+</html>
